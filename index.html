@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلورا | ELORA — مجوهرات وإكسسوارات فاخرة</title>
+  <style>
+    :root {
+      --burgundy: #4b101d;
+      --burgundy-dark: #2f0710;
+      --cream: #f8f1ea;
+      --cream-soft: #efe3d7;
+      --gold: #c8a26a;
+      --text: #241216;
+      --muted: #6e575c;
+      --border: rgba(75, 16, 29, 0.14);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(248, 241, 234, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      color: var(--burgundy);
+    }
+    .brand-en { font-weight: 800; letter-spacing: 0.22em; font-size: 1.15rem; }
+    .brand-ar { font-size: 0.78rem; color: var(--muted); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--burgundy);
+      font-size: 0.9rem;
+    }
+    .icon-btn:hover { background: var(--cream-soft); }
+    .badge-count {
+      background: var(--burgundy);
+      color: var(--cream);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .hero-card {
+      background: var(--burgundy);
+      color: var(--cream);
+      border-radius: var(--radius);
+      padding: 36px;
+    }
+    .hero-card h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 12px; }
+    .hero-card p { color: rgba(248, 241, 234, 0.88); margin-bottom: 22px; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--burgundy-dark);
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-secondary {
+      border: 1px solid var(--burgundy);
+      color: var(--burgundy);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .hero-media {
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--cream-soft);
+      border: 1px solid var(--border);
+    }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Categories */
+    .section { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section-title { font-size: 1.35rem; color: var(--burgundy); }
+    .categories {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .cat-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 84px;
+      opacity: 0.78;
+    }
+    .cat-pill.active, .cat-pill:hover { opacity: 1; }
+    .cat-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: var(--cream-soft);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--burgundy);
+    }
+    .cat-pill.active .cat-circle { border-color: var(--burgundy); }
+    .cat-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* 3-Column Product Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-img {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: var(--cream-soft);
+    }
+    .product-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sale-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--burgundy);
+      color: var(--cream);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .product-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .product-code { font-size: 0.75rem; color: var(--muted); }
+    .product-price { font-weight: 700; color: var(--burgundy); }
+    .old-price { text-decoration: line-through; color: var(--muted); font-weight: 400; margin-right: 6px; font-size: 0.85rem; }
+
+    /* Story */
+    .story {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .story img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+
+    /* Footer with frameless brand marks */
+    footer {
+      margin-top: 56px;
+      background: var(--burgundy-dark);
+      color: var(--cream);
+      padding: 36px 20px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .social-marks { display: flex; align-items: center; gap: 16px; }
+    .social-marks a {
+      color: var(--cream);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .social-marks svg { width: 20px; height: 20px; fill: currentColor; }
+
+    /* Modals & Full-Screen Admin */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(24, 6, 10, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal-panel {
+      background: var(--cream);
+      color: var(--text);
+      width: min(560px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: var(--radius);
+      padding: 22px;
+      border: 1px solid var(--border);
+    }
+    .admin-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--cream);
+      display: none;
+      flex-direction: column;
+    }
+    .admin-screen.open { display: flex; }
+    .admin-top {
+      background: var(--burgundy);
+      color: var(--cream);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 20px;
+      background: var(--cream-soft);
+      border-bottom: 1px solid var(--border);
+    }
+    .admin-tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-size: 0.9rem;
+      color: var(--burgundy);
+    }
+    .admin-tab.active { background: var(--burgundy); color: var(--cream); }
+    .admin-body { padding: 20px; overflow-y: auto; flex: 1; max-width: 1200px; width: 100%; margin: 0 auto; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field input, .field select, .field textarea {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+    .row-checks { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+    .table-wrap { overflow-x: auto; background: #fff; border-radius: var(--radius); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: right; }
+
+    @media (max-width: 900px) {
+      .hero, .story { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .products-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <button type="button" class="brand" id="homeLogoBtn">
+        <span class="brand-en">ELORA</span>
+        <span class="brand-ar">إلورا للمجوهرات</span>
+      </button>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="trackOrderBtn">تتبع الطلب</button>
+        <button type="button" class="icon-btn" id="openCartBtn">
+          السلة <span class="badge-count" id="cartCount">0</span>
+        </button>
+        <button type="button" class="icon-btn" id="openAdminBtn">المشرف</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <h1>بريق يليق بحضورك</h1>
+      <p>قطع مختارة بعناية تجمع بين دفء اللون العنابي وفخامة التفاصيل اليومية.</p>
+      <button type="button" class="btn-primary" id="shopNowBtn">تصفح المجموعة</button>
+    </div>
+    <div class="hero-media">
+      <img id="heroImg" alt="واجهة إلورا" />
+    </div>
+  </section>
+
+  <section class="section" id="catalogSection">
+    <div class="section-head">
+      <h2 class="section-title">الأقسام</h2>
+      <input type="search" id="searchInput" placeholder="ابحث بالاسم أو الكود..." style="background:#fff;border:1px solid var(--border);border-radius:999px;padding:7px 14px;" />
+    </div>
+    <div class="categories" id="categoriesBar"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title" id="gridHeading">مختارات إلورا</h2>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+  <section class="section">
+    <div class="story">
+      <img id="storyImg" alt="حكاية إلورا" />
+      <div>
+        <h2 class="section-title" style="margin-bottom:10px;">حكاية إلورا</h2>
+        <p style="color:var(--muted);">وُلدت إلورا لتقديم مجوهرات وإكسسوارات تحفظ اللحظات الخاصة، مع تجربة تسوق وإدارة مرنة تمنح فريق العمل تحكماً كاملاً في المحتوى والطلبات.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>ELORA</strong> — مجوهرات وإكسسوارات فاخرة
+      </div>
+      <div class="social-marks" aria-label="روابط التواصل">
+        <a href="https://instagram.com" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5.5A4.5 4.5 0 1 0 16.5 12 4.5 4.5 0 0 0 12 7.5zm6-1.8a1.1 1.1 0 1 0 1.1 1.1A1.1 1.1 0 0 0 18 5.7z"/></svg>
+          إنستغرام
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.3v2.4H7.6v3.2h2.8V22z"/></svg>
+          فيسبوك
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart & Checkout Modal -->
+  <div class="modal" id="cartModal">
+    <div class="modal-panel">
+      <div class="section-head">
+        <h3 class="section-title">سلة التسوق</h3>
+        <button type="button" class="btn-secondary" data-close="cartModal">إغلاق</button>
+      </div>
+      <div id="cartItems"></div>
+      <hr style="margin:14px 0;border:none;border-top:1px solid var(--border);" />
+      <form id="checkoutForm">
+        <div class="field"><label>اسم العميل</label><input name="customer" required /></div>
+        <div class="field"><label>رقم الهاتف</label><input name="phone" required /></div>
+        <div class="field">
+          <label>المحافظة</label>
+          <select name="gov" required>
+            <option value="القاهرة">القاهرة</option>
+            <option value="الجيزة">الجيزة</option>
+            <option value="الإسكندرية">الإسكندرية</option>
+            <option value="الدقهلية">الدقهلية</option>
+          </select>
+        </div>
+        <div class="field"><label>العنوان التفصيلي</label><input name="address" required /></div>
+        <div class="field"><label>إيصال فودافون كاش (اختياري)</label><input type="file" accept="image/*" id="receiptInput" /></div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">تأكيد الطلب</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Track Order Modal -->
+  <div class="modal" id="trackModal">
+    <div class="modal-panel">
+      <div class="section-head">
+        <h3 class="section-title">تتبع الطلب</h3>
+        <button type="button" class="btn-secondary" data-close="trackModal">إغلاق</button>
+      </div>
+      <div class="field"><input id="trackCodeInput" placeholder="أدخل كود الطلب مثل ORD-1001" /></div>
+      <button type="button" class="btn-primary" id="trackSearchBtn">بحث</button>
+      <div id="trackResult" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <!-- PIN Modal -->
+  <div class="modal" id="pinModal">
+    <div class="modal-panel">
+      <div class="section-head">
+        <h3 class="section-title">دخول المشرف</h3>
+        <button type="button" class="btn-secondary" data-close="pinModal">إغلاق</button>
+      </div>
+      <form id="pinForm">
+        <div class="field"><label>رمز PIN (الافتراضي: 1234)</label><input type="password" id="pinInput" required /></div>
+        <button type="submit" class="btn-primary">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Full-Screen 8-Tab Admin Dashboard -->
+  <div class="admin-screen" id="adminScreen">
+    <div class="admin-top">
+      <strong>لوحة تحكم إلورا</strong>
+      <div style="display:flex;gap:10px;">
+        <button type="button" class="icon-btn" id="refreshSiteBtn">تحديث الموقع</button>
+        <button type="button" class="icon-btn" id="exitAdminBtn">خروج</button>
+      </div>
+    </div>
+    <div class="admin-tabs" id="adminTabs">
+      <button type="button" class="admin-tab active" data-tab="overview">نظرة عامة</button>
+      <button type="button" class="admin-tab" data-tab="products">المنتجات</button>
+      <button type="button" class="admin-tab" data-tab="categories">الأقسام</button>
+      <button type="button" class="admin-tab" data-tab="orders">الطلبات</button>
+      <button type="button" class="admin-tab" data-tab="content">الواجهة والحكاية</button>
+      <button type="button" class="admin-tab" data-tab="shipping">الشحن</button>
+      <button type="button" class="admin-tab" data-tab="security">الأمان</button>
+      <button type="button" class="admin-tab" data-tab="maintenance">الصيانة</button>
+    </div>
+    <div class="admin-body" id="adminBody"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "elora_state_v1";
+    const DEFAULT_HERO = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="#3a0b15"/><circle cx="400" cy="300" r="150" fill="none" stroke="#c8a26a" stroke-width="6"/><text x="400" y="315" text-anchor="middle" fill="#f8f1ea" font-size="48" font-family="serif">ELORA</text></svg>');
+    const DEFAULT_STORY = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="#efe3d7"/><rect x="140" y="120" width="520" height="360" rx="24" fill="#4b101d"/><text x="400" y="315" text-anchor="middle" fill="#c8a26a" font-size="42" font-family="sans-serif">حكاية إلورا</text></svg>');
+
+    const initialState = () => ({
+      pin: "1234",
+      heroImg: DEFAULT_HERO,
+      storyImg: DEFAULT_STORY,
+      shippingDefault: 65,
+      activeCategory: "all",
+      search: "",
+      adminTab: "overview",
+      categories: [
+        { id: "rings", name: "خواتم", img: DEFAULT_HERO },
+        { id: "necklaces", name: "عقود", img: DEFAULT_STORY },
+        { id: "bracelets", name: "أساور", img: DEFAULT_HERO }
+      ],
+      products: [
+        { id: "EL-101", name: "خاتم لؤلؤ عنابي", category: "rings", price: 850, sale: true, salePrice: 690, showOnHome: true, img: DEFAULT_HERO },
+        { id: "EL-102", name: "عقد هلال ذهبي", category: "necklaces", price: 1200, sale: false, salePrice: 0, showOnHome: true, img: DEFAULT_STORY },
+        { id: "EL-103", name: "سوار ملكي رفيع", category: "bracelets", price: 620, sale: false, salePrice: 0, showOnHome: false, img: DEFAULT_HERO }
+      ],
+      cart: [],
+      orders: [
+        { id: "ORD-1001", customer: "سارة أحمد", phone: "01012345678", gov: "القاهرة", address: "مدينة نصر", status: "قيد التجهيز", deliveryFee: 65, items: [{ name: "خاتم لؤلؤ عنابي", qty: 1, price: 690, img: DEFAULT_HERO }] }
+      ]
+    });
+
+    let state = loadState();
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...initialState(), ...JSON.parse(raw) } : initialState();
+      } catch {
+        return initialState();
+      }
+    }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    function renderStore() {
+      document.getElementById("heroImg").src = state.heroImg || DEFAULT_HERO;
+      document.getElementById("storyImg").src = state.storyImg || DEFAULT_STORY;
+      document.getElementById("cartCount").textContent = state.cart.reduce((s, i) => s + i.qty, 0);
+
+      const catBar = document.getElementById("categoriesBar");
+      catBar.innerHTML = "";
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "cat-pill" + (state.activeCategory === "all" ? " active" : "");
+      allBtn.innerHTML = '<span class="cat-circle">الكل</span><span>الكل</span>';
+      allBtn.onclick = () => { state.activeCategory = "all"; renderStore(); };
+      catBar.appendChild(allBtn);
+
+      state.categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-pill" + (state.activeCategory === cat.id ? " active" : "");
+        btn.innerHTML = `<span class="cat-circle"><img src="${cat.img || DEFAULT_HERO}" alt="${cat.name}" /></span><span>${cat.name}</span>`;
+        btn.onclick = () => { state.activeCategory = cat.id; renderStore(); };
+        catBar.appendChild(btn);
+      });
+
+      const q = state.search.trim().toLowerCase();
+      const filtering = state.activeCategory !== "all" || Boolean(q);
+      document.getElementById("gridHeading").textContent = filtering ? "نتائج التصفية" : "مختارات إلورا";
+
+      const list = state.products.filter((p) => {
+        const matchCat = state.activeCategory === "all" ? p.showOnHome : p.category === state.activeCategory;
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
+        return q ? matchQ : matchCat;
+      });
+
+      const grid = document.getElementById("productsGrid");
+      grid.innerHTML = list.length ? list.map((p) => {
+        const finalPrice = p.sale && p.salePrice > 0 ? p.salePrice : p.price;
+        return `
+          <article class="product-card">
+            <div class="product-img">
+              <img src="${p.img}" alt="${p.name}" />
+              ${p.sale ? '<span class="sale-tag">عرض</span>' : ""}
+            </div>
+            <div class="product-body">
+              <span class="product-code">${p.id}</span>
+              <h3>${p.name}</h3>
+              <div class="product-price">
+                ${finalPrice} ج.م
+                ${p.sale && p.salePrice > 0 ? `<span class="old-price">${p.price} ج.م</span>` : ""}
+              </div>
+              <button type="button" class="btn-primary" style="justify-content:center;margin-top:auto;" onclick="addToCart('${p.id}')">إضافة للسلة</button>
+            </div>
+          </article>
+        `;
+      }).join("") : "<p>لا توجد منتجات مطابقة حالياً.</p>";
+    }
+
+    window.addToCart = (id) => {
+      const p = state.products.find((x) => x.id === id);
+      if (!p) return;
+      const price = p.sale && p.salePrice > 0 ? p.salePrice : p.price;
+      const found = state.cart.find((i) => i.id === id);
+      if (found) found.qty += 1;
+      else state.cart.push({ id: p.id, name: p.name, price, qty: 1, img: p.img });
+      saveState();
+      renderStore();
+    };
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+
+    document.getElementById("homeLogoBtn").onclick = () => {
+      state.activeCategory = "all";
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      renderStore();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    document.getElementById("shopNowBtn").onclick = () => document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
+    document.getElementById("searchInput").oninput = (e) => { state.search = e.target.value; renderStore(); };
+
+    document.getElementById("openCartBtn").onclick = () => {
+      const box = document.getElementById("cartItems");
+      if (!state.cart.length) {
+        box.innerHTML = "<p>السلة فارغة.</p>";
+      } else {
+        box.innerHTML = state.cart.map((i, idx) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+            <img src="${i.img}" style="width:48px;height:48px;object-fit:cover;border-radius:8px;" />
+            <span style="flex:1;">${i.name} × ${i.qty}</span>
+            <strong>${i.price * i.qty} ج.م</strong>
+            <button type="button" class="btn-secondary" onclick="removeCartItem(${idx})">حذف</button>
+          </div>
+        `).join("");
+      }
+      openModal("cartModal");
+    };
+    window.removeCartItem = (idx) => {
+      state.cart.splice(idx, 1);
+      saveState();
+      renderStore();
+      document.getElementById("openCartBtn").click();
+    };
+
+    document.getElementById("checkoutForm").onsubmit = async (e) => {
+      e.preventDefault();
+      if (!state.cart.length) return alert("أضف منتجاً أولاً.");
+      const fd = new FormData(e.target);
+      const id = "ORD-" + (1000 + state.orders.length + 1);
+      const receiptFile = document.getElementById("receiptInput").files[0];
+      const receipt = receiptFile ? await readFileAsDataUrl(receiptFile) : "";
+      state.orders.unshift({
+        id,
+        customer: fd.get("customer"),
+        phone: fd.get("phone"),
+        gov: fd.get("gov"),
+        address: fd.get("address"),
+        status: "قيد المراجعة",
+        deliveryFee: Number(state.shippingDefault) || 0,
+        receipt,
+        items: [...state.cart]
+      });
+      state.cart = [];
+      saveState();
+      renderStore();
+      closeModal("cartModal");
+      alert("تم تسجيل طلبك برقم: " + id);
+    };
+
+    document.getElementById("trackOrderBtn").onclick = () => {
+      document.getElementById("trackResult").innerHTML = "";
+      openModal("trackModal");
+    };
+    document.getElementById("trackSearchBtn").onclick = () => {
+      const code = document.getElementById("trackCodeInput").value.trim().toUpperCase();
+      const order = state.orders.find((o) => o.id.toUpperCase() === code);
+      const box = document.getElementById("trackResult");
+      if (!order) return (box.innerHTML = "<p>لم يتم العثور على الطلب.</p>");
+      const subtotal = order.items.reduce((s, i) => s + i.price * i.qty, 0);
+      box.innerHTML = `
+        <p><strong>الحالة:</strong> ${order.status}</p>
+        <p><strong>العميل:</strong> ${order.customer} — ${order.gov}</p>
+        <p><strong>مصاريف الشحن:</strong> ${order.deliveryFee} ج.م</p>
+        <p><strong>الإجمالي:</strong> ${subtotal + Number(order.deliveryFee || 0)} ج.م</p>
+      `;
+    };
+
+    document.getElementById("openAdminBtn").onclick = () => openModal("pinModal");
+    document.getElementById("pinForm").onsubmit = (e) => {
+      e.preventDefault();
+      if (document.getElementById("pinInput").value === state.pin) {
+        closeModal("pinModal");
+        document.getElementById("adminScreen").classList.add("open");
+        renderAdmin();
+      } else {
+        alert("رمز PIN غير صحيح.");
+      }
+    };
+    document.getElementById("exitAdminBtn").onclick = () => document.getElementById("adminScreen").classList.remove("open");
+    document.getElementById("refreshSiteBtn").onclick = () => { renderStore(); alert("تم تحديث عرض المتجر."); };
+
+    document.getElementById("adminTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-tab]");
+      if (!btn) return;
+      state.adminTab = btn.dataset.tab;
+      document.querySelectorAll(".admin-tab").forEach((t) => t.classList.toggle("active", t === btn));
+      renderAdmin();
+    });
+
+    function renderAdmin() {
+      const body = document.getElementById("adminBody");
+      const tab = state.adminTab;
+      if (tab === "overview") {
+        const revenue = state.orders.reduce((sum, o) => sum + o.items.reduce((s, i) => s + i.price * i.qty, 0) + Number(o.deliveryFee || 0), 0);
+        body.innerHTML = `<p>عدد المنتجات: <strong>${state.products.length}</strong> | عدد الطلبات: <strong>${state.orders.length}</strong> | إجمالي الإيرادات: <strong>${revenue} ج.م</strong></p>`;
+      } else if (tab === "products") {
+        body.innerHTML = `
+          <form id="addProductForm" style="background:#fff;padding:16px;border-radius:14px;border:1px solid var(--border);margin-bottom:20px;">
+            <h3 class="section-title" style="margin-bottom:10px;">إضافة منتج</h3>
+            <div class="field"><label>اسم المنتج</label><input name="name" required /></div>
+            <div class="field"><label>الكود (يُولّد تلقائياً إذا تُرك فارغاً)</label><input name="code" /></div>
+            <div class="field"><label>القسم</label><select name="category">${state.categories.map((c) => `<option value="${c.id}">${c.name}</option>`).join("")}</select></div>
+            <div class="field"><label>السعر (ج.م)</label><input type="number" name="price" required /></div>
+            <div class="row-checks">
+              <label><input type="checkbox" name="sale" /> عليها عرض</label>
+              <label><input type="checkbox" name="showOnHome" checked /> ظهور في الشاشة الرئيسية</label>
+            </div>
+            <div class="field"><label>سعر العرض (إذا كان مفعلاً)</label><input type="number" name="salePrice" /></div>
+            <div class="field"><label>صورة المنتج (إلزامية)</label><input type="file" accept="image/*" name="img" required /></div>
+            <button type="submit" class="btn-primary">حفظ المنتج</button>
+          </form>
+          <div class="table-wrap"><table><thead><tr><th>الكود</th><th>الاسم</th><th>السعر</th><th>المكان</th><th>حذف</th></tr></thead><tbody>
+            ${state.products.map((p) => `<tr><td>${p.id}</td><td>${p.name}</td><td>${p.sale && p.salePrice ? p.salePrice : p.price} ج.م</td><td>${p.showOnHome ? "الرئيسية" : "القسم فقط"}</td><td><button type="button" class="btn-secondary" onclick="deleteProduct('${p.id}')">حذف</button></td></tr>`).join("")}
+          </tbody></table></div>
+        `;
+        document.getElementById("addProductForm").onsubmit = async (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const file = fd.get("img");
+          if (!file || !file.size) return alert("صورة المنتج إلزامية.");
+          const img = await readFileAsDataUrl(file);
+          const code = (fd.get("code") || "").toString().trim() || "EL-" + Math.floor(1000 + Math.random() * 9000);
+          state.products.unshift({
+            id: code,
+            name: fd.get("name"),
+            category: fd.get("category"),
+            price: Number(fd.get("price")),
+            sale: fd.get("sale") === "on",
+            salePrice: Number(fd.get("salePrice") || 0),
+            showOnHome: fd.get("showOnHome") === "on",
+            img
+          });
+          saveState();
+          renderStore();
+          renderAdmin();
+        };
+      } else if (tab === "categories") {
+        body.innerHTML = `
+          <form id="addCatForm" style="background:#fff;padding:16px;border-radius:14px;border:1px solid var(--border);margin-bottom:16px;">
+            <div class="field"><label>اسم القسم</label><input name="name" required /></div>
+            <div class="field"><label>صورة القسم من المعرض</label><input type="file" accept="image/*" name="img" /></div>
+            <button type="submit" class="btn-primary">إضافة قسم</button>
+          </form>
+          <ul>${state.categories.map((c) => `<li>${c.name} (${c.id})</li>`).join("")}</ul>
+        `;
+        document.getElementById("addCatForm").onsubmit = async (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const file = fd.get("img");
+          const img = file && file.size ? await readFileAsDataUrl(file) : DEFAULT_HERO;
+          const name = fd.get("name").toString().trim();
+          state.categories.push({ id: "cat_" + Date.now(), name, img });
+          saveState();
+          renderStore();
+          renderAdmin();
+        };
+      } else if (tab === "orders") {
+        body.innerHTML = `<div class="table-wrap"><table><thead><tr><th>الطلب</th><th>العميل</th><th>المنتج</th><th>الحالة</th><th>الشحن</th></tr></thead><tbody>
+          ${state.orders.map((o, i) => `
+            <tr>
+              <td>${o.id}</td>
+              <td>${o.customer}<br><small>${o.phone}</small></td>
+              <td>${o.items.map((it) => `<img src="${it.img}" style="width:36px;height:36px;object-fit:cover;border-radius:6px;vertical-align:middle;"> ${it.name}×${it.qty}`).join("<br>")}</td>
+              <td>
+                <select onchange="updateOrderStatus(${i}, this.value)">
+                  ${["قيد المراجعة", "قيد التجهيز", "تم الشحن", "تم التسليم"].map((st) => `<option ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
+                </select>
+              </td>
+              <td><input type="number" value="${o.deliveryFee}" style="width:80px;" onchange="updateOrderFee(${i}, this.value)" /></td>
+            </tr>
+          `).join("")}
+        </tbody></table></div>`;
+      } else if (tab === "content") {
+        body.innerHTML = `
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
+            <div style="background:#fff;padding:16px;border-radius:14px;border:1px solid var(--border);">
+              <h3 class="section-title" style="margin-bottom:8px;">صورة واجهة إلورا</h3>
+              <img src="${state.heroImg}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:10px;" />
+              <input type="file" accept="image/*" id="uploadHero" />
+            </div>
+            <div style="background:#fff;padding:16px;border-radius:14px;border:1px solid var(--border);">
+              <h3 class="section-title" style="margin-bottom:8px;">صورة حكاية إلورا</h3>
+              <img src="${state.storyImg}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:10px;" />
+              <input type="file" accept="image/*" id="uploadStory" />
+            </div>
+          </div>
+        `;
+        document.getElementById("uploadHero").onchange = async (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          state.heroImg = await readFileAsDataUrl(f);
+          saveState(); renderStore(); renderAdmin();
+        };
+        document.getElementById("uploadStory").onchange = async (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          state.storyImg = await readFileAsDataUrl(f);
+          saveState(); renderStore(); renderAdmin();
+        };
+      } else if (tab === "shipping") {
+        body.innerHTML = `<div class="field"><label>سعر الشحن الافتراضي (ج.م)</label><input type="number" id="shipInput" value="${state.shippingDefault}" /></div><button type="button" class="btn-primary" id="saveShipBtn">حفظ</button>`;
+        document.getElementById("saveShipBtn").onclick = () => {
+          state.shippingDefault = Number(document.getElementById("shipInput").value || 0);
+          saveState(); alert("تم حفظ سعر الشحن.");
+        };
+      } else if (tab === "security") {
+        body.innerHTML = `<div class="field"><label>رمز PIN الجديد</label><input id="newPinInput" value="${state.pin}" /></div><button type="button" class="btn-primary" id="savePinBtn">تحديث الرمز</button>`;
+        document.getElementById("savePinBtn").onclick = () => {
+          state.pin = document.getElementById("newPinInput").value.trim() || "1234";
+          saveState(); alert("تم تحديث رمز PIN.");
+        };
+      } else if (tab === "maintenance") {
+        body.innerHTML = `<button type="button" class="btn-secondary" id="resetOrdersBtn">تصفير الطلبات والإيرادات</button> <button type="button" class="btn-secondary" id="resetAllBtn">إعادة ضبط المصنع</button>`;
+        document.getElementById("resetOrdersBtn").onclick = () => { state.orders = []; saveState(); renderAdmin(); };
+        document.getElementById("resetAllBtn").onclick = () => { localStorage.removeItem(STORAGE_KEY); state = initialState(); renderStore(); renderAdmin(); };
+      }
+    }
+
+    window.deleteProduct = (id) => { state.products = state.products.filter((p) => p.id !== id); saveState(); renderStore(); renderAdmin(); };
+    window.updateOrderStatus = (i, val) => { state.orders[i].status = val; saveState(); };
+    window.updateOrderFee = (i, val) => { state.orders[i].deliveryFee = Number(val || 0); saveState(); };
+
+    renderStore();
+  </script>
+</body>
+</html>
+
+احفظ الكود باسم elora-store.html وافتحه مباشرة في المتصفح؛ رمز دخول المشرف الافتراضي هو 1234.
